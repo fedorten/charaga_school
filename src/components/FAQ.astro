@@ -1,0 +1,39 @@
+---
+interface Props {
+  items: [string, string][];
+}
+const { items } = Astro.props;
+---
+
+<section class="section faq-section">
+  <div class="section-heading">
+    <p class="eyebrow">Ответы на вопросы</p>
+    <h2>Что важно знать до первого занятия</h2>
+  </div>
+  <div class="faq-list">
+    {items.map(([question, answer], index) => (
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls={`faq-answer-${index}`}>
+          <span>{question}</span><span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id={`faq-answer-${index}`} hidden><p>{answer}</p></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.faq-question').forEach((button) => {
+    button.addEventListener('click', () => {
+      const answerId = button.getAttribute('aria-controls');
+      const answer = answerId ? document.getElementById(answerId) : null;
+      if (!answer) return;
+
+      const willOpen = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(willOpen));
+      answer.hidden = !willOpen;
+      const icon = button.querySelector('.faq-icon');
+      if (icon) icon.textContent = willOpen ? '−' : '+';
+    });
+  });
+</script>

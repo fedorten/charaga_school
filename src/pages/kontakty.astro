@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
+---
+
+<BaseLayout title="Контакты" description="Связаться с онлайн-школой Шарага и записаться на диагностическое занятие по информатике или математике ОГЭ.">
+  <section class="page-hero compact">
+    <p class="eyebrow">контакты</p>
+    <h1>Давайте познакомимся</h1>
+    <p>Напишите, какой предмет нужен и как сейчас идёт подготовка. Договоримся о вводном уроке и поймём, подойдёт ли вам формат Шараги.</p>
+  </section>
+  <section class="section contact-grid">
+    <a class="contact-card" href={site.telegram}>Telegram<span>@sharaga_school</span></a>
+    <a class="contact-card" href={`mailto:${site.email}`}>Email<span>{site.email}</span></a>
+    <a class="contact-card" href={`tel:${site.phone.replaceAll(' ', '')}`}>Телефон<span>{site.phone}</span></a>
+  </section>
+</BaseLayout>

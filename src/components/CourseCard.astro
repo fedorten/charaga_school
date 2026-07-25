@@ -1,0 +1,15 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+interface Props {
+  index: number;
+  course: { title: string; href: string; accent: string; background: string; summary: string; points: string[]; };
+}
+const { course, index } = Astro.props;
+---
+<article class="course-card" data-index={`0${index}`} style={`--course-bg:${course.background}; --accent:${course.accent}`}>
+  <div class="course-card-head"><span>0{index}</span><p class="eyebrow" style={`color:${course.accent}`}>Программа обучения</p></div>
+  <h3>{course.title}</h3>
+  <p>{course.summary}</p>
+  <ul>{course.points.map((point) => <li>{point}</li>)}</ul>
+  <a href={course.href}>Подробнее <ArrowUpRight size={19} /></a>
+</article>

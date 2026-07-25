@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  const modules = import.meta.glob('../../content/blog/*.md', { eager: true });
+  return Object.entries(modules).map(([path, module]: [string, any]) => ({
+    params: { slug: path.split('/').pop()?.replace('.md', '') },
+    props: { post: module }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, frontmatter } = post;
+const date = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(frontmatter.date));
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover}>
+  <article class="blog-article">
+    <header class="blog-article-header container">
+      <a href="/blog/">← Все материалы</a>
+      <p class="post-meta"><span>{frontmatter.category}</span><time datetime={frontmatter.date}>{date}</time><span>{frontmatter.readingTime}</span></p>
+      <h1>{frontmatter.title}</h1>
+      <p>{frontmatter.description}</p>
+    </header>
+    <figure class="blog-article-cover container"><img src={frontmatter.cover} alt="" loading="eager" /></figure>
+    <div class="blog-content"><Content /></div>
+  </article>
+</BaseLayout>

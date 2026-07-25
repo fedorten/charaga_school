@@ -1,0 +1,78 @@
+---
+import { ArrowUpRight, Menu } from '@lucide/astro';
+import { nav, site } from '../data';
+import Animations from '../components/Animations.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+}
+
+const { title, description = site.description, canonical = Astro.url.pathname, image = '/assets/photos/hero-school.jpg' } = Astro.props;
+const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+const canonicalUrl = new URL(canonical, site.url).toString();
+const imageUrl = new URL(image, site.url).toString();
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#f2f0eb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'EducationalOrganization',
+      name: site.name,
+      slogan: site.slogan,
+      url: site.url,
+      description: site.description,
+      founder: { '@type': 'Person', name: 'Ковригин Фёдор Андреевич', jobTitle: 'Основатель, преподаватель, профессиональный программист' },
+      areaServed: 'RU'
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">К содержанию</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Шарага, на главную">
+        <span class="brand-mark">Ш</span>
+        <span><strong>Шарага</strong><small>Онлайн-школа 7–9</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        {nav.map((item) => <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+      <details class="mobile-nav">
+        <summary aria-label="Открыть меню"><Menu size={24} /></summary>
+        <nav>{nav.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+      </details>
+      <a class="header-cta" href="/kontakty/">Вводный урок <ArrowUpRight size={17} /></a>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="footer">
+      <div class="footer-main">
+        <div><div class="footer-brand">Шарага</div><p>{site.slogan}</p></div>
+        <nav aria-label="Нижняя навигация">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href="/stoimost/">Стоимость</a><a href="/raspisanie/">Формат</a><a href="/oferta/">Оферта</a><a href="/privacy/">Политика</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} Шарага</span><span>Онлайн / Россия</span></div>
+    </footer>
+    <Animations />
+  </body>
+</html>

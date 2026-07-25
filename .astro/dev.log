@@ -1,0 +1,54 @@
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Generated 1ms","label":"types","level":"info"}
+{"message":"Port 4322 is in use, trying another one...","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":" astro  v7.0.7 ready in 3028 ms\n┃ Local    http://localhost:4323/\n┃ Network  http://192.168.31.135:4323/\n           http://172.21.0.1:4323/\n           http://10.0.0.194:4323/","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"[200] HEAD / 311ms","label":null,"level":"info"}
+{"message":"[200] / 184ms","label":null,"level":"info"}
+{"message":"[200] / 201ms","label":null,"level":"info"}
+{"message":"[200] / 265ms","label":null,"level":"info"}
+{"message":"dependency optimized: gsap","label":"vite","level":"info"}
+{"message":"[200] /stoimost 256ms","label":null,"level":"info"}
+{"message":"[200] /rezultaty 264ms","label":null,"level":"info"}
+{"message":"[200] /prepodavatel 179ms","label":null,"level":"info"}
+{"message":"[200] /metodika 422ms","label":null,"level":"info"}
+{"message":"[200] /raspisanie 186ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/matematika-oge 211ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/informatika-oge 246ms","label":null,"level":"info"}
+{"message":"[200] /podderzhka-7-8-klass 259ms","label":null,"level":"info"}
+{"message":"[200] /kontakty 242ms","label":null,"level":"info"}
+{"message":"[200] / 160ms","label":null,"level":"info"}
+{"message":"[200] /stoimost 197ms","label":null,"level":"info"}
+{"message":"[200] /rezultaty 172ms","label":null,"level":"info"}
+{"message":"[200] /prepodavatel 180ms","label":null,"level":"info"}
+{"message":"[200] /metodika 161ms","label":null,"level":"info"}
+{"message":"[200] /raspisanie 186ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/matematika-oge 195ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/informatika-oge 155ms","label":null,"level":"info"}
+{"message":"[200] /podderzhka-7-8-klass 192ms","label":null,"level":"info"}
+{"message":"[200] /kontakty 140ms","label":null,"level":"info"}
+{"message":"[200] / 270ms","label":null,"level":"info"}
+{"message":"[200] /stoimost/ 185ms","label":null,"level":"info"}
+{"message":"[200] /rezultaty/ 200ms","label":null,"level":"info"}
+{"message":"[200] /prepodavatel/ 170ms","label":null,"level":"info"}
+{"message":"[200] /metodika/ 199ms","label":null,"level":"info"}
+{"message":"[200] /raspisanie/ 163ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/matematika-oge/ 170ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/informatika-oge/ 161ms","label":null,"level":"info"}
+{"message":"[200] /podderzhka-7-8-klass/ 168ms","label":null,"level":"info"}
+{"message":"[200] /kontakty/ 193ms","label":null,"level":"info"}
+{"message":"[200] /oferta/ 366ms","label":null,"level":"info"}
+{"message":"[200] /privacy/ 169ms","label":null,"level":"info"}
+{"message":"[200] / 237ms","label":null,"level":"info"}
+{"message":"[200] /stoimost/ 166ms","label":null,"level":"info"}
+{"message":"[200] /rezultaty/ 166ms","label":null,"level":"info"}
+{"message":"[200] /prepodavatel/ 149ms","label":null,"level":"info"}
+{"message":"[200] /metodika/ 148ms","label":null,"level":"info"}
+{"message":"[200] /raspisanie/ 226ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/matematika-oge/ 133ms","label":null,"level":"info"}
+{"message":"[200] /napravleniya/informatika-oge/ 133ms","label":null,"level":"info"}
+{"message":"[200] /podderzhka-7-8-klass/ 154ms","label":null,"level":"info"}
+{"message":"[200] /kontakty/ 186ms","label":null,"level":"info"}
+{"message":"[200] /oferta/ 171ms","label":null,"level":"info"}
+{"message":"[200] /privacy/ 237ms","label":null,"level":"info"}
